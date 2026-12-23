@@ -110,6 +110,18 @@ main:
     mov rcx, 2
     mov rax, [rbx + rcx*8 + 16]     ; base + 2*8 + 16 = +32: numbers[4] = 50
     mov [fifth_element], rax
+;Part 3: processor flags
+    mov rax, 25
+    sub rax, 25                     ; result 0: ZF=1 CF=0 SF=0 OF=0
+    mov [zero_result], rax          ; MOV does not change flags
+
+    mov ax, 3
+    sub ax, 5                       ; AX = 0xFFFE: ZF=0 CF=1 SF=1 OF=0
+    mov [borrow_result], ax
+
+    mov al, 127                     ; largest signed 8-bit value
+    add al, 1                       ; AL = 0x80: ZF=0 CF=0 SF=1 OF=1
+    mov [overflow_result], al
 
     pop rbx                         ; restore RBX; RSP increases by 8
     xor eax, eax                    ; return code 0
