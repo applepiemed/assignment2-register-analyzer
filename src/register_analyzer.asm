@@ -122,6 +122,22 @@ main:
     mov al, 127                     ; largest signed 8-bit value
     add al, 1                       ; AL = 0x80: ZF=0 CF=0 SF=1 OF=1
     mov [overflow_result], al
+;Part 4: bitwise operations
+    mov al, [bit_a]
+    and al, [bit_b]                 ; 1 only if both bits are 1: 0x0C
+    mov [and_result], al
+
+    mov al, [bit_a]
+    or  al, [bit_b]                 ; 1 if at least one bit is 1: 0x3F
+    mov [or_result], al
+
+    mov al, [bit_a]
+    xor al, [bit_b]                 ; 1 if the bits are different: 0x33
+    mov [xor_result], al
+
+    mov al, [bit_a]
+    not al                          ; inverts every bit: 0xC3, flags unchanged
+    mov [not_result], al
 
     pop rbx                         ; restore RBX; RSP increases by 8
     xor eax, eax                    ; return code 0
