@@ -75,6 +75,42 @@ main:
     mov cx, 0x1122                  ; changes bits 0-15 only
     mov edx, 0xAABBCCDD             ; clears the upper half of RDX
 
+
+;Part A
+    mov rbx, [value_b]              ; give RBX a known value (250)
+    mov rax, rbx                    ; register addressing: RAX = 250
+    mov rcx, 100                    ; immediate addressing: RCX = 100
+    mov rdx, 0x1234                 ; immediate addressing: RDX = 0x1234
+
+;Part B, Task 1
+    mov rax, [numbers]              ; direct: numbers[0] = 10
+    mov [direct_result], rax
+
+;Part B, Task 2
+    lea rbx, [numbers]              ; RBX = address of the array
+    mov rax, [rbx]                  ; register indirect: numbers[0] = 10
+    mov [indirect_result], rax
+
+;Part B, Task 3
+    mov rcx, 2                      ; index = element number
+    mov rax, [rbx + rcx*8]          ; base + 2*8: numbers[2] = 30
+    mov [indexed_third], rax
+    mov rcx, 3
+    mov rax, [rbx + rcx*8]          ; base + 3*8: numbers[3] = 40
+    mov [indexed_fourth], rax
+
+;Part B, Task 4
+    mov rax, [rbx + 8]              ; base + 8 bytes: numbers[1] = 20
+    mov [second_element], rax
+
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]      ; base + 1*8 + 8 = +16: numbers[2] = 30
+    mov [third_element], rax
+
+    mov rcx, 2
+    mov rax, [rbx + rcx*8 + 16]     ; base + 2*8 + 16 = +32: numbers[4] = 50
+    mov [fifth_element], rax
+
     pop rbx                         ; restore RBX; RSP increases by 8
     xor eax, eax                    ; return code 0
     ret
